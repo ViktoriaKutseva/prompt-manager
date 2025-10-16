@@ -1,5 +1,7 @@
 uv.lock
 .python-version
+.github
+
 .web
 .states
 *.py[cod]

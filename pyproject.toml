@@ -1,9 +1,45 @@
 [project]
 name = "prompt-manager"
 version = "0.1.0"
-description = "Add your description here"
+description = "Store, search, and reuse your most-used snippets and prompts easily"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = [
-    "reflex==0.8.15",
+    "fastapi>=0.119.0",
+    "pydantic>=2.11.7",
+    "pydantic-settings>=2.8.0",
+    "sqlalchemy>=2.0.35",
+    "loguru>=0.7.0",
+    "jinja2>=3.1.6",
+    "python-multipart>=0.0.20",
+    "uvicorn>=0.37.0",
+    "sqlmodel>=0.0.27",
 ]
+
+# Development dependency groups
+[dependency-groups]
+dev = ["pytest>=8.4.1", "pytest-cov>=6.2.1", "pytest-asyncio>=0.24.0"]
+lint = ["ruff>=0.8.0", "mypy>=1.13.0"]
+reflex = ["reflex==0.8.15"]
+
+# Build system
+[build-system]
+requires = ["uv_build>=0.8.11,<0.9.0"]
+build-backend = "uv_build"
+
+# Tool configuration
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+select = ["E", "W", "F", "I", "N", "UP", "ANN", "S", "B", "A", "C4", "DTZ", "T20", "RET", "SIM", "PTH"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

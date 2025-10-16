@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Copy options</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <!-- Add this section foruv run uvicorn src.prompt_manager.app:app --reload --port 8001 creating new prompts -->
+    <section class="create-prompt">
+      <h2>Add New Prompt</h2>
+      <form id="createPromptForm">
+        <div class="form-group">
+          <label for="promptTitle">Title:</label>
+          <input type="text" id="promptTitle" name="title" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="promptContent">Content:</label>
+          <textarea id="promptContent" name="content" required></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="promptTags">Tags (optional):</label>
+          <input type="text" id="promptTags" name="tags" placeholder="comma,separated,tags">
+        </div>
+        
+        <button type="submit" id="createPromptBtn">Add Prompt</button>
+      </form>
+      
+      <div id="createMessage" class="message"></div>
+    </section>
+    <main class="container">
+      <h1>Pick options and copy</h1>
+
+      <div class="controls">
+        <label>
+          <input id="selectAll" type="checkbox" />
+          Select all
+        </label>
+      </div>
+
+      <form id="optionsForm" onsubmit="return false;">
+        <ul id="optionsList" class="options-list">
+          {% for opt in options %}
+          <li>
+            <label>
+              <input type="checkbox" name="choice" value="{{ opt.value | e }}" data-id="{{ opt.id }}">
+              <span class="label">{{ opt.label }}</span>
+            </label>
+          </li>
+          {% endfor %}
+        </ul>
+
+        <div class="actions">
+          <select id="formatSelect" aria-label="format">
+            <option value="newline">One per line</option>
+            <option value="comma">Comma separated</option>
+            <option value="space">Space separated</option>
+          </select>
+
+          <button id="copyBtn" type="button">Copy selected</button>
+          <button id="copyLabelsBtn" type="button">Copy labels</button>
+        </div>
+
+        <textarea id="preview" readonly placeholder="Preview appears here..."></textarea>
+      </form>
+
+      <div id="msg" aria-live="polite" class="msg"></div>
+    </main>
+
+    <script src="/static/main.js"></script>
+  </body>
+</html>
